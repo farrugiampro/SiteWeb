@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaelen — Créateur & Streamer | Liens Officiels</title>
+  <style>
+    /* =========================================================
+       VARIABLES DE PERSONNALISATION (À modifier par client)
+       ========================================================= */
+    :root {
+      --bg-color: #0b0d13;
+      --card-bg: #141824;
+      --card-hover: #1b2132;
+      --primary: #6c5ce7;       /* Couleur principale (accent) */
+      --secondary: #00cec9;     /* Couleur secondaire (dégradés) */
+      --text-main: #f5f6fa;
+      --text-muted: #9aa3b8;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg-color);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(108, 92, 231, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(0, 206, 201, 0.14), transparent 40%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px 60px;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* --- EN-TÊTE PROFIL --- */
+    .profile {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-ring {
+      padding: 4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 0 28px rgba(108, 92, 231, 0.35);
+    }
+
+    .avatar {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: #1e2436;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--text-main);
+      border: 3px solid var(--bg-color);
+      /* Remplace par <img src="avatar.jpg" class="avatar"> pour un vrai client */
+    }
+
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 206, 201, 0.14);
+      border: 1px solid rgba(0, 206, 201, 0.35);
+      color: var(--secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--secondary);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .profile h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .profile p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 420px;
+    }
+
+    /* --- LIENS PRINCIPAUX --- */
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 15px 18px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      color: var(--text-main);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: var(--primary);
+    }
+
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      background: rgba(108, 92, 231, 0.16);
+      color: var(--primary);
+    }
+
+    .link-title {
+      font-weight: 600;
+      font-size: 1rem;
+      display: block;
+    }
+
+    .link-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .arrow {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* --- SECTION DERNIÈRES VIDÉOS / PROJETS --- */
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .video-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--text-main);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--secondary);
+    }
+
+    .thumb-placeholder {
+      height: 98px;
+      background: linear-gradient(135deg, #1f263b, #2c2454);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--secondary);
+      position: relative;
+    }
+
+    .video-info {
+      padding: 10px 12px;
+    }
+
+    .video-info h3 {
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .video-info span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* --- BLOC CONTACT / COPIE DISCORD --- */
+    .contact-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .contact-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 160px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #5443d6);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--secondary);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    @media (max-width: 460px) {
+      .videos-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- PROFIL -->
+    <header class="profile">
+      <div class="avatar-ring">
+        <div class="avatar">K</div>
+      </div>
+      <span class="badge-live"><span class="dot"></span> En live mardi, jeudi & samedi — 20h</span>
+      <h1>Kaelen Gaming</h1>
+      <p>Créateur vidéo, montage nerveux & gaming compétitif. Retrouve tous mes réseaux et mes dernières sorties ci-dessous.</p>
+    </header>
+
+    <!-- LIENS -->
+    <section class="links-list" aria-label="Réseaux principaux">
+      <a class="link-card" href="#" target="_blank" rel="noopener">
+        <div class="link-left">
+          <div class="icon-box">▶</div>
+          <div>
+            <span class="link-title">Chaîne YouTube Principale</span>
+            <span class="link-sub">Vidéos chaque semaine • 18,4 k abonnés</span>
+          </div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+
+      <a class="link-card" href="#" target="_blank" rel="noopener">
+        <div class="link-left">
+          <div class="icon-box">◈</div>
+          <div>
+            <span class="link-title">Chaîne Twitch</span>
+            <span class="link-sub">Lives détente, tournois & communauté</span>
+          </div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+
+      <a class="link-card" href="#" target="_blank" rel="noopener">
+        <div class="link-left">
+          <div class="icon-box">♪</div>
+          <div>
+            <span class="link-title">TikTok & Shorts</span>
+            <span class="link-sub">Meilleurs clips & moments forts</span>
+          </div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+
+      <a class="link-card" href="#" target="_blank" rel="noopener">
+        <div class="link-left">
+          <div class="icon-box">✦</div>
+          <div>
+            <span class="link-title">Serveur Discord Communautaire</span>
+            <span class="link-sub">Annonces, vocaux & événements</span>
+          </div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+    </section>
+
+    <!-- DERNIÈRES SORTIES -->
+    <section>
+      <div class="section-title">Dernières vidéos</div>
+      <div class="videos-grid">
+        <a class="video-card" href="#" target="_blank" rel="noopener">
+          <div class="thumb-placeholder">▶ MINIATURE #1</div>
+          <div class="video-info">
+            <h3>J'ai testé le défi le plus dur...</h3>
+            <span>Il y a 2 jours • 4,2 k vues</span>
+          </div>
+        </a>
+        <a class="video-card" href="#" target="_blank" rel="noopener">
+          <div class="thumb-placeholder">▶ MINIATURE #2</div>
+          <div class="video-info">
+            <h3>Mon setup complet 2026</h3>
+            <span>Il y a 1 semaine • 9,1 k vues</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-box">
+      <div class="section-title" style="margin-bottom:0;">Contact & Partenariats</div>
+      <p>Une question, une collab ou un projet ? Contacte-moi directement par mail ou copie mon pseudo Discord.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:contact@exemple.fr">Envoyer un e-mail</a>
+        <button class="btn btn-outline" id="copyDiscordBtn" type="button">Copier Discord : kaelen#0001</button>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Kaelen — Site démo réalisé sur mesure
+    </footer>
+  </main>
+
+  <script>
+    const copyBtn = document.getElementById("copyDiscordBtn");
+    const discordTag = "kaelen#0001";
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(discordTag);
+        const original = copyBtn.textContent;
+        copyBtn.textContent = "Pseudo copié ! ✓";
+        setTimeout(() => {
+          copyBtn.textContent = original;
+        }, 2000);
+      } catch (err) {
+        copyBtn.textContent = discordTag;
+      }
+    });
+  </script>
+</body>
+</html>
